@@ -225,6 +225,9 @@
 .project-caption p {font-size:14px;line-height:1.6;margin:0;color:#586a61;}
 .project-caption .project-meta {font-size:13px;font-weight:600;letter-spacing:.02em;color:#267258;margin-bottom:6px;}
 .project-caption .project-desc {font-size:15px;color:#2c3a33;margin-bottom:8px;}
+.project-caption .project-links {margin-top:10px;}
+.project-caption .project-links a {font-size:14px;font-weight:600;color:#267258;text-decoration:none;border-bottom:1px solid rgba(38,114,88,.35);}
+.project-caption .project-links a:hover,.project-caption .project-links a:focus {color:#1b5340;border-bottom-color:#1b5340;}
 
 /* AI emphasis and on-page CV */
 .hero-ai-badge {display:inline-block;background:#d8eddf;color:#174b32;border:1px solid #9ac7a9;border-radius:6px;padding:5px 9px;}
@@ -484,6 +487,23 @@
                             </div>
                             
                             <div class="row folio-entries">
+                                
+                                <div class="column entry">
+                                    <a href="images/folio/scanner_banner.jpg" class="entry__link glightbox" data-glightbox="title: KMP Document Scanner; description: .entry__desc-05" style="aspect-ratio: 3 / 2;">
+                                        <div class="entry__thumb">
+                                            <img src="images/folio/scanner_banner.jpg" alt="KMP Document Scanner app screens: camera capture with live edge detection, a multipage document, and manual corner adjustment" loading="lazy" style="object-fit: cover; width: 100%; height: 100%;">
+                                        </div>
+                                        <div class="entry__info">
+                                            <h4 class="entry__title">KMP Document Scanner</h4>
+                                            <div class="entry__cat">Open Source, Camera &amp; Imaging</div>
+                                        </div>
+                                    </a>
+                                    <div class="project-caption"><h3>KMP Document Scanner</h3><p class="project-meta">Open source · Android &amp; iOS · Kotlin Multiplatform</p><p class="project-desc">A document scanner with one shared Compose Multiplatform UI and platform-specific capture behind a common contract. CameraX with a single UseCaseGroup and throttled analysis on Android, AVFoundation and Apple Vision on iOS, on-device OpenCV edge detection, manual four-corner correction, non-destructive edits and A4 PDF export. 51 tests and GitHub Actions CI.</p><p>Camera &amp; on-device imaging · Kotlin Multiplatform</p><p class="project-links"><a href="https://github.com/omerhabib26/kmp-document-scanner" target="_blank" rel="noopener noreferrer">View the code on GitHub &#8599;</a></p></div><div class="glightbox-desc entry__desc-05">
+                                        <p>
+                                        Kotlin Multiplatform document scanner for Android and iOS. Shared Compose Multiplatform UI, navigation and document model; Android capture on CameraX with a shared ViewPort and throttled frame analysis, iOS on AVFoundation with Apple Vision. Edge detection runs on-device through bundled OpenCV with an ML Kit alternative, with manual four-corner perspective correction, non-destructive edit recipes, and A4 PDF or JPEG export. Capture, detection, editing and export all stay on the device — no OCR service, analytics or account.
+                                        </p>
+                                    </div>
+                                </div>
                                 
                                 <div class="column entry">
                                     <a href="images/folio/edx_banner.jpg" class="entry__link glightbox" data-glightbox="title: edX Android App; description: .entry__desc-01" style="aspect-ratio: 3 / 2;">
@@ -912,6 +932,7 @@
                         var project = /walkthrough/i.test(path) ? 'ai_playbook_walkthrough' :
                             /\/omerhabib26\/omerhabib$/i.test(path) ? 'ai_playbook' :
                             /openedx/i.test(path) ? 'open_edx_android' :
+                            /kmp-document-scanner/i.test(path) ? 'kmp_document_scanner' :
                             /schoolgram/i.test(url.hostname) ? 'schoolgram' : 'github_other';
                         track('project_link_click', {project_name: project, link_location: location});
                     } else if (url.hostname !== window.location.hostname) {
