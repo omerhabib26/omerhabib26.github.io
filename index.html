@@ -175,10 +175,23 @@
 .hero-contact {font-size:15px; color:#225b3d; font-weight:600;}
 .s-intro__content-btns {margin-top:24px;}
 .impact-strip {padding:30px 24px; background:#173d2d;}
-.impact-grid {display:grid; grid-template-columns:repeat(3,1fr); max-width:1160px; gap:24px; margin:auto;}
+.impact-grid {display:grid; grid-template-columns:repeat(4,1fr); max-width:1280px; gap:24px; margin:auto;}
+@media screen and (max-width:1100px){.impact-grid {grid-template-columns:repeat(2,1fr);}}
 .impact-grid > div {text-align:center;}
 .impact-grid strong {display:block; color:#b0eccb; font-size:32px; font-weight:600;}
 .impact-grid span {display:block; color:#e1eee6; font-size:14px; line-height:1.5; margin-top:6px;}
+
+.testimonial-strip {background:#f0f4f0; border-top:1px solid #dce5dc; border-bottom:1px solid #dce5dc; padding:64px 0;}
+.testimonial-wrap {max-width:900px; margin:auto; padding:0 24px;}
+.testimonial-wrap .t-kicker {font-size:13px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:#267258; margin:0 0 18px;}
+.testimonial-wrap blockquote {margin:0; font-size:21px; line-height:1.7; color:#2c3a33; border-left:3px solid #267258; padding-left:24px;}
+.testimonial-wrap .t-attrib {margin:20px 0 0 27px; font-size:15px; color:#586a61;}
+.testimonial-wrap .t-attrib strong {display:block; color:#234c36; font-size:16px;}
+.credentials-grid {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; margin-top:28px;}
+.credentials-grid article {padding:20px; background:#f7f9f7; border:1px solid #dce5dc; border-radius:10px;}
+.credentials-grid h4 {font-size:16px; margin:0 0 10px; color:#234c36;}
+.credentials-grid p {font-size:14px; line-height:1.7; margin:0; color:#586a61;}
+@media screen and (max-width:900px){.credentials-grid {grid-template-columns:1fr;} .testimonial-wrap blockquote {font-size:18px;}}
 .s-works {padding-top:80px; padding-bottom:64px;}
 .expertise-section {margin-top:36px;}
 .expertise-section > h3 {font-size:32px; margin-top:0;}
@@ -476,7 +489,7 @@
 <div><strong>10 years</strong><span>Mobile engineering experience</span></div>
 <div><strong>5M+</strong><span>Users across products I’ve shipped</span></div>
 <div><strong>99.2%+</strong><span>Crash-free sessions on edX Android</span></div>
-<div><strong>EU-ready</strong><span>Degree recognised (anabin H+) · Blue Card eligible, no sponsorship needed</span></div>
+<div><strong>EU-ready</strong><span>Degree recognised (anabin H+) · Blue Card eligible</span></div>
 </div></section><section id="works" class="s-works target-section">
                             
                             <div class="row">
@@ -624,7 +637,13 @@
                                 
                                 
                             </div>
-                        </section><section id="ai-engineering" class="ai-showcase target-section" aria-labelledby="ai-project-title">
+                        </section><section class="testimonial-strip" aria-label="Client reference">
+<div class="testimonial-wrap">
+<p class="t-kicker">Client reference</p>
+<blockquote>&ldquo;I am pleased to say that I am very satisfied with Omer&rsquo;s work. He assesses what needs to be done, implements things well, listens to feedback, and updates the work accordingly. Omer has so-far successfully programmed a new game (actually a non-cognitive skills assessment) for us (and has adapted previously programmed games for a new implementation). He has done this well, replicating the model that was provided to him and improving it in the process. I look forward to continuing to work with Omer on this project through to its conclusion, and would work happily with him again in the future.&rdquo;</blockquote>
+<p class="t-attrib"><strong>Deon Filmer</strong>Director, Development Research Group · The World Bank<br>On the CERP SoftGames project</p>
+</div>
+</section><section id="ai-engineering" class="ai-showcase target-section" aria-labelledby="ai-project-title">
   <div class="ai-wrap">
     <p class="ai-eyebrow">Featured project · AI-assisted mobile engineering</p>
     <h2 id="ai-project-title">AI-Assisted Mobile<br>Engineering Playbook.</h2>
@@ -712,7 +731,7 @@
                                     </p>
                                     
                                     <p class="attention-getter">
-                                    Today I lead a 12-person cross-functional team — mobile, backend, frontend, QA, design and DevOps — on Schoolgram, and in parallel I own the native Kotlin Android client for Workstream, Arbisoft's enterprise ERP product. I still maintain and review the upstream <a href="https://github.com/openedx/openedx-app-android" target="_blank" rel="noopener">Open edX Android</a> app, so the native work has run continuously since 2020. My work also spans React Native, Angular and Ionic apps, WebView integrations, PHP REST APIs on Moodle, and Node.js and PostgreSQL services.
+                                    Today I lead a 12-person cross-functional team — mobile, backend, frontend, QA, design and DevOps — on Schoolgram, and in parallel I built the React Native mobile application for Workstream, Arbisoft's enterprise ERP product. I still maintain and review the upstream <a href="https://github.com/openedx/openedx-app-android" target="_blank" rel="noopener">Open edX Android</a> app, so the native work has run continuously since 2020. My work also spans React Native, Angular and Ionic apps, WebView integrations, PHP REST APIs on Moodle, and Node.js and PostgreSQL services.
                                     </p>
                                     <p class="attention-getter">
                                     I use AI for planning, implementation, code review, and test design. My <a href="#ai-engineering" class="smoothscroll">AI-Assisted Mobile Engineering Playbook</a> connects reusable agent skills with UI/API testing, GitHub Actions, and telemetry-assisted debugging. Engineer review and verification guide acceptance.
@@ -724,7 +743,7 @@
                                             <h4 class="s-about__block-title">Key Highlights</h4>
                                             <ul class="s-about__list" style="list-style: disc; margin-left: 1.6rem;">
                                                 <li>Raised crash-free users from 80% to 99.2%+ on edX Android</li>
-                                                <li>Own a native Kotlin Android client for an enterprise ERP product</li>
+                                                <li>Built the React Native mobile app for an enterprise ERP product</li>
                                                 <li>Delivered a reimbursements module end to end — backend, web, and Android</li>
                                                 <li>Led code reviews to ensure quality and team standards</li>
                                                 <li>Led CI/CD adoption and improved release workflows</li>
@@ -800,7 +819,7 @@
                                         </div>
                                         
                                     </div>
-                                    </details><div class="expertise-section"><h3>Engineering expertise</h3><div class="expertise-grid"><article><h4>Native Android</h4><p>Kotlin · Java · Jetpack Compose · XML · Material 3</p></article><article><h4>Architecture & async</h4><p>Clean Architecture · MVVM · Modules · Coroutines / Flow · Hilt</p></article><article><h4>Cross-platform & hybrid</h4><p>React Native · Ionic / Angular · WebView · JavaScript bridges</p></article><article><h4>Backend & APIs</h4><p>Node.js · PHP · Moodle APIs · REST · Retrofit / OkHttp</p></article><article><h4>Testing & delivery</h4><p>JUnit · MockK / Mockito · Espresso · GitHub Actions · Play Console</p></article><article><h4>AI & production insight</h4><p>Agent skills · AI-assisted review · UI / API verification · Crashlytics · Analytics</p></article></div></div></div> </div> </section>
+                                    </details><div class="expertise-section"><h3>Engineering expertise</h3><div class="expertise-grid"><article><h4>Native Android</h4><p>Kotlin · Java · Jetpack Compose · Material 3 · XML · WorkManager</p></article><article><h4>Architecture &amp; async</h4><p>Clean Architecture · MVVM / MVI · Modularization · Coroutines / Flow · Hilt / Dagger / Koin · Room</p></article><article><h4>Cross-platform</h4><p>Kotlin Multiplatform · Compose Multiplatform · React Native · Ionic / Angular · WebView &amp; JS bridges</p></article><article><h4>Web &amp; backend</h4><p>React · Next.js · Node.js · Python / Django · PHP · Moodle APIs · PostgreSQL · MySQL · REST · Retrofit / OkHttp</p></article><article><h4>Camera, media &amp; devices</h4><p>CameraX · OpenCV · ML Kit · Apple Vision / AVFoundation · Real-time OCR · Chromecast · Kiosk mode</p></article><article><h4>Testing &amp; performance</h4><p>JUnit · MockK / Mockito · Espresso · Compose UI tests · Android Profiler · Macrobenchmark · Baseline Profiles</p></article><article><h4>Delivery &amp; release</h4><p>Gradle Kotlin DSL · GitHub Actions CI/CD · Play Console staged rollouts · Feature flags · A/B testing · Jira · Scrum / Kanban</p></article><article><h4>Product &amp; monitoring</h4><p>Play Billing · SSO · Deep linking · Segment · Firebase · FullStory · Braze · Branch · New Relic · Crashlytics</p></article><article><h4>AI-assisted engineering</h4><p>Agent skills · AI-assisted implementation &amp; review · UI / API verification · Telemetry-led debugging</p></article></div></div></div> </div> </section>
                         
                         
                         
@@ -861,12 +880,20 @@
 <ul class="cv-timeline">
 <li><span>Aug 2017 – Present</span><strong>Arbisoft Global · Senior Mobile Engineer</strong> Mobile engineering for international product teams: Android, cross-platform, and backend-integrated delivery, code reviews, CI/CD, and mentoring.</li>
 <li><span>Sep 2025 – Present</span><strong><a href="https://schoolgram.io/" target="_blank" rel="noopener">Schoolgram</a> (Arbisoft product)</strong> Leading a 12-person cross-functional team — mobile, backend, frontend, QA, design and DevOps — on a K–12 learning platform shipped on Android and iOS and onboarding its first schools. Own architecture, API contracts, review and releases, with an AI-assisted delivery workflow holding a monthly cadence.</li>
-<li><span>In parallel</span><strong>Workstream (Arbisoft ERP product)</strong> Own the native Kotlin Android client — teams and profiles, leave and request approvals, project logs, payroll, announcements — and delivered the reimbursements module end to end across PostgreSQL, Node.js, Next.js and Android.</li>
+<li><span>In parallel</span><strong>Workstream (Arbisoft ERP product)</strong> Built the React Native mobile application — teams and profiles, leave and request approvals, project logs, payroll, announcements — and delivered the reimbursements module end to end across PostgreSQL, Node.js, Next.js and Android.</li>
 <li><span>Jul 2020 – Aug 2025</span><strong>edX / Open edX Android</strong> Lead Android engineer on the edX mobile team: Java/XML to Kotlin and Jetpack Compose on a modular Clean Architecture, crash-free users from 80% to 99.2%+, Play Billing, SSO, video and Chromecast, accessibility and localization.</li>
 <li><span>Ongoing</span><strong>Open edX Android · Maintainer</strong> Continue to maintain and review the upstream native Android learner app used by Open edX installations worldwide, alongside my work at Arbisoft.</li>
 <li><span>Aug 2016 – Aug 2017</span><strong>Tecjaunt</strong> Android Developer building Java apps with REST APIs, persistence, and Google Play releases.</li>
 <li><span>2012 – 2016</span><strong>University of the Punjab</strong> BS Information Technology.</li>
 </ul>
+<div class="credentials-grid">
+<article><h4>Education</h4><p>BS Information Technology, University of the Punjab (2012 &ndash; 2016). Recognised in Germany&rsquo;s anabin database with H+ status.</p></article>
+<article><h4>Working in the EU</h4><p>EU Blue Card eligible. I apply for the permit myself &mdash; an employer provides the contract, no sponsorship process required.</p></article>
+<article><h4>Languages</h4><p>English &mdash; fluent (C1). Urdu &mdash; native. Shipped products localized into up to 12 languages, including RTL.</p></article>
+<article><h4>Certifications</h4><p>Hugging Face AI Agents (2026) · Google Android Accessibility (2024) · Jetpack Compose (2023).</p></article>
+<article><h4>Open source</h4><p>Upstream maintainer of the Open edX Android learner app. Author of KMP Document Scanner and an AI-assisted mobile engineering playbook.</p></article>
+<article><h4>Availability</h4><p>Open to roles in Germany and the EU, on site or remote. Currently in Lahore (UTC+5), with daily overlap across CET.</p></article>
+</div>
 <div class="cv-actions"><a href="assets/Omer_Habib_Resume.pdf" data-resume-preview>View My Resume</a><a href="assets/Omer_Habib_Resume.pdf" download>Download Resume &#8595;</a></div>
 <p class="cv-alt">Applying for an Android role? <a href="assets/Moin_Omer_Habib_CV_Android.pdf" download>Download the Android-focused CV &#8594;</a></p>
 </div></section>
