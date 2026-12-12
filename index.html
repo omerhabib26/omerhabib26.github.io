@@ -367,8 +367,15 @@
 .ai-daily-details > summary {color:#a7edc9;}
 .ai-daily-details[open] > .ai-overview {padding:0 16px;}
 .ai-daily-details[open] > .ai-feedback {margin:0 16px 16px;}
-.broader-details {margin-top:18px;}
+.broader-details {margin:18px auto 0; max-width:1280px;}
 .broader-details > .s-about__blocks {padding:0 16px 16px;}
+@media screen and (min-width:1024px){
+  .broader-details > .s-about__blocks {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:26px; margin-left:0; margin-right:0;}
+  .broader-details > .s-about__blocks > .s-about__block {width:100%; max-width:none; flex:none; padding-left:0; padding-right:0;}
+}
+/* breathing room between project cards */
+.folio-entries .entry {padding:0 14px 34px;}
+@media screen and (max-width:500px){.folio-entries .entry {padding:0 0 28px;}}
 @media screen and (max-width:700px) {
   .s-intro, .s-intro__content {min-height:0;}
   .s-intro__content {padding-bottom:40px;}
@@ -854,8 +861,8 @@
                                 </article>
                                 <article class="column xl-4 md-12 s-about__block">
                                     <h4 class="s-about__block-title">Workstream ERP — Reimbursements</h4>
-                                    <p><strong>PostgreSQL · Node.js · Next.js · Native Android</strong></p>
-                                    <p>Delivered the reimbursements module of Arbisoft’s enterprise ERP end to end as a single owner: database schema, Node.js services, the Next.js web app, and the native Android client, built in parallel. I also own the wider Android client, covering teams, leave and request approvals, project logs and payroll.</p>
+                                    <p><strong>PostgreSQL · Node.js · Next.js · React Native</strong></p>
+                                    <p>Delivered the reimbursements module of Arbisoft’s enterprise ERP end to end as a single owner: database schema, Node.js services, the Next.js web app, and the React Native mobile client, built in parallel. I also built the wider mobile app, covering teams, leave and request approvals, project logs and payroll.</p>
                                 </article>
                             </div></details></section>
 
