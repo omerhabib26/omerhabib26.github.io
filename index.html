@@ -14,7 +14,10 @@
             // Captured before the address bar is cleaned further down the page,
             // so GA4 still attributes the campaign after the UTM tags are hidden.
             window.__taggedUrl = window.location.href;
-            gtag('config', 'G-14NEJEX6SZ', {page_location: window.__taggedUrl});
+            // ?debug_mode=1 routes this session into GA4 DebugView for testing.
+            var __gaConfig = {page_location: window.__taggedUrl};
+            if (/[?&]debug_mode=1\b/.test(window.location.search)) { __gaConfig.debug_mode = true; }
+            gtag('config', 'G-14NEJEX6SZ', __gaConfig);
         </script>
         
         <meta charset="utf-8">
