@@ -11,7 +11,10 @@
             gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted'});
             try { var savedConsent = localStorage.getItem('analytics_consent'); if (savedConsent) gtag('consent', 'update', {analytics_storage: savedConsent}); } catch (e) {}
             gtag('js', new Date());
-            gtag('config', 'G-14NEJEX6SZ');
+            // Captured before the address bar is cleaned further down the page,
+            // so GA4 still attributes the campaign after the UTM tags are hidden.
+            window.__taggedUrl = window.location.href;
+            gtag('config', 'G-14NEJEX6SZ', {page_location: window.__taggedUrl});
         </script>
         
         <meta charset="utf-8">
@@ -1006,6 +1009,21 @@
             // arrival, keep it for the session, and attach it to every later event.
             var arrival = {source: 'direct_or_web', variant: ''};
 
+            // Hide the campaign tags from the visitor once GA4 has them.
+            function cleanAddressBar() {
+                if (!window.history || !window.history.replaceState) return;
+                try {
+                    var url = new URL(window.location.href);
+                    var dropped = false;
+                    Array.from(url.searchParams.keys()).forEach(function (key) {
+                        if (/^utm_/i.test(key)) { url.searchParams.delete(key); dropped = true; }
+                    });
+                    if (!dropped) return;
+                    var clean = url.pathname + (url.searchParams.toString() ? '?' + url.searchParams.toString() : '') + url.hash;
+                    window.history.replaceState(window.history.state, '', clean);
+                } catch (e) {}
+            }
+
             function readArrival() {
                 var stored = null;
                 try { stored = sessionStorage.getItem('arrival_attribution'); } catch (e) {}
@@ -1029,6 +1047,8 @@
                         utm_campaign: params.get('utm_campaign') || 'none',
                         landing_section: (window.location.hash || '#intro').slice(1)
                     });
+
+                    cleanAddressBar();
                 } else if (stored) {
                     var parts = stored.split('|');
                     arrival.source = parts[0] || 'direct_or_web';
