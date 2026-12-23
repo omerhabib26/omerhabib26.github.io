@@ -91,14 +91,34 @@
   var choice = null;
   try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
   try { choice = localStorage.getItem('analytics_consent'); } catch (e) {}
-  if (banner && !choice && /^(Europe\/|Atlantic\/(Reykjavik|Canary|Madeira|Azores)|Asia\/Nicosia)/.test(zone)) {
-    banner.hidden = false;
+  if (banner) {
+    if (!choice && /^(Europe\/|Atlantic\/(Reykjavik|Canary|Madeira|Azores)|Asia\/Nicosia)/.test(zone)) banner.hidden = false;
     banner.addEventListener('click', function (event) {
       var value = event.target.getAttribute('data-consent');
       if (!value) return;
       try { localStorage.setItem('analytics_consent', value); } catch (e) {}
       if (typeof window.gtag === 'function') window.gtag('consent', 'update', { analytics_storage: value });
+      if (value === 'denied') deleteAnalyticsCookies();
       banner.hidden = true;
+    });
+  }
+
+  // The privacy page lets visitors change their choice.
+  var reset = document.querySelector('[data-consent-reset]');
+  if (reset && banner) {
+    reset.addEventListener('click', function () {
+      banner.hidden = false;
+      banner.querySelector('button').focus();
+    });
+  }
+
+  function deleteAnalyticsCookies() {
+    document.cookie.split(';').forEach(function (cookie) {
+      var name = cookie.split('=')[0].trim();
+      if (!/^_ga/.test(name)) return;
+      ['', '; domain=' + location.hostname, '; domain=.' + location.hostname].forEach(function (domain) {
+        document.cookie = name + '=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT' + domain;
+      });
     });
   }
 }());
