@@ -153,7 +153,7 @@ Created a kiosk-mode feedback app deployed in major stores and malls:
 
 ## 🤝 Let's Connect
 
-- 📫 Email: [omer.habib26@gmail.com](mailto:omer.habib26@gmail.com)  
+- 📫 Email: [mohabib2605@gmail.com](mailto:mohabib2605@gmail.com)  
 - 🔗 LinkedIn: [linkedin.com/in/omerhabib](https://linkedin.com/in/omerhabib)  
 - 🧑‍💻 Portfolio/Resume: Available upon request
 
