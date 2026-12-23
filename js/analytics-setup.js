@@ -15,7 +15,7 @@ try {
 
 gtag('js', new Date());
 // Read the full address before site.js removes the campaign tags, so GA4 still attributes the visit.
-var gaConfig = { page_location: window.location.href };
+var gaConfig = { page_location: window.campaignUrl || window.location.href };
 // ?debug_mode=1 sends the session to GA4 DebugView.
 if (/[?&]debug_mode=1\b/.test(window.location.search)) gaConfig.debug_mode = true;
 gtag('config', 'G-14NEJEX6SZ', gaConfig);
