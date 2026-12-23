@@ -81,6 +81,8 @@ h1 { font-size: clamp(42px, 5vw, 60px); line-height: 1.02; font-weight: 700; }
 .rows > div { display: flex; flex-wrap: wrap; gap: 0 40px; padding: 14px 0; border-bottom: 1px solid var(--line); }
 .rows dt { flex: 0 1 260px; font-weight: 600; }
 .rows dd { flex: 1 1 320px; color: var(--soft); }
+.rows-wide dt { flex-basis: 440px; }
+.rows-wide dd { flex-basis: 260px; }
 
 .skills { display: flex; flex-wrap: wrap; gap: 48px 72px; }
 .skills > div { flex: 1 1 460px; min-width: min(100%, 280px); }

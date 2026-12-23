@@ -55,6 +55,7 @@
     if (/\.pdf(?:[?#]|$)/i.test(href)) return track('cv_click', { link_location: place, cv_version: 'mobile' });
     if (link.dataset.project) return track('project_link_click', { project_name: link.dataset.project, link_location: place });
     if (link.dataset.social) return track('social_click', { platform: link.dataset.social, link_location: place });
+    if (link.dataset.certificate) return track('certification_click', { certification_name: link.dataset.certificate, link_location: place });
     if (link.dataset.nav) return track('navigation_click', { section_name: link.dataset.nav, link_location: place });
     if (link.hostname && link.hostname !== window.location.hostname) {
       track('outbound_click', { link_domain: link.hostname, link_location: place });
