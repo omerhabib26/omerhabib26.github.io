@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CV: Moin Omer Habib, Senior Mobile Engineer</title>
+  <meta name="description" content="10+ years building native Android, cross-platform and hybrid apps, with AI-assisted engineering. 99.2% crash-free users on an app with 10M+ active users.">
+  <meta name="robots" content="noindex">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://omerhabib26.github.io/featured-cv">
+  <meta property="og:title" content="CV: Moin Omer Habib, Senior Mobile Engineer">
+  <meta property="og:description" content="10+ years building native Android, cross-platform and hybrid apps, with AI-assisted engineering. 99.2% crash-free users on an app with 10M+ active users.">
+  <meta property="og:image" content="https://omerhabib26.github.io/images/cv-card.jpg?v=3">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/site.css?v=3">
+  <noscript><meta http-equiv="refresh" content="0; url=/assets/Omer_Habib_Resume.pdf"></noscript>
+  <script>
+    // Count the visit with its source, then open the PDF. utm tags in the address win over the default.
+    var source = 'linkedin';
+    var url = new URL(window.location.href);
+    if (!url.searchParams.has('utm_source') && source) {
+      url.searchParams.set('utm_source', source);
+      url.searchParams.set('utm_medium', 'featured_cv');
+    }
+    window.campaignUrl = url.href;
+    var opened = false;
+    function openCv() {
+      if (opened) return;
+      opened = true;
+      window.location.replace('/assets/Omer_Habib_Resume.pdf');
+    }
+    // Open the PDF even if analytics is blocked or slow.
+    setTimeout(openCv, 1500);
+  </script>
+  <script src="/js/analytics-setup.js?v=2"></script>
+  <script>
+    gtag('event', 'cv_open', {
+      cv_source: (url.searchParams.get('utm_source') || 'direct').toLowerCase().replace(/[^a-z0-9_]/g, '_').slice(0, 40),
+      event_callback: openCv,
+      event_timeout: 1200
+    });
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-14NEJEX6SZ" onerror="openCv()"></script>
+</head>
+<body>
+  <main class="wrap text">
+    <h2>Opening the CV</h2>
+    <p>If it doesn’t open, <a href="/assets/Omer_Habib_Resume.pdf">view the PDF here</a>.</p>
+  </main>
+</body>
+</html>
